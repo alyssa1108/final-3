@@ -4,20 +4,34 @@ function login() {
 
   if (user === "JoashManicum" && pass === "07/10/02") {
 
+    // hide login, show site
     document.getElementById("loginPage").style.display = "none";
     document.getElementById("app").style.display = "block";
 
-    // 🎵 MUSIC FIX (reliable playback)
+    // 🎵 MUSIC FIX (reliable autoplay)
     const music = document.getElementById("music");
 
-    music.volume = 0.6; // optional: softer romantic volume
+    music.load();
 
+    // Try to play immediately from user click
     const playPromise = music.play();
 
     if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        console.log("Autoplay blocked — waiting for user interaction");
-      });
+      playPromise
+        .then(() => {
+          console.log("Music started successfully 💚");
+        })
+        .catch(() => {
+          console.log("Autoplay blocked — enabling fallback click trigger");
+
+          // fallback: unlock audio on first interaction
+          const unlockAudio = () => {
+            music.play();
+            document.removeEventListener("click", unlockAudio);
+          };
+
+          document.addEventListener("click", unlockAudio);
+        });
     }
 
     startEmojis();
@@ -27,7 +41,7 @@ function login() {
   }
 }
 
-/* 📖 PAGE SWITCHING */
+/* 📖 PAGE NAVIGATION */
 function nextPage(id) {
   document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
   document.getElementById(id).classList.remove("hidden");
