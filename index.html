@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Joash 💛</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- 💚 LOGIN PAGE -->
+<div id="loginPage" class="page">
+  <div class="login-box">
+    <h2>Enter Our World 💚</h2>
+
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+
+    <button onclick="login()">Enter</button>
+  </div>
+</div>
+
+<!-- 💚 MAIN APP -->
+<div id="app" style="display:none;">
+
+  <!-- 🎵 MUSIC (NO ADS, LOCAL FILE) -->
+  <audio id="music" loop>
+    <source src="mysong.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="music-note">
+    🎵 Now Playing: Best Part – Daniel Caesar
+  </div>
+
+  <!-- 🌿 WELCOME -->
+  <section class="page" id="welcome">
+    <h1>Welcome my baby 💚</h1>
+    <p>This is your world, Joash.</p>
+    <button onclick="nextPage('gallery')">Open Our Story →</button>
+  </section>
+
+  <!-- 📸 GALLERY -->
+  <section class="page hidden" id="gallery">
+    <h2>Our Memories 📸</h2>
+
+    <div class="gallery">
+      <img src="img1.jpeg" />
+      <img src="img2.jpeg" />
+      <img src="img3.jpeg" />
+    </div>
+
+    <button onclick="nextPage('letter')">Read My Letter →</button>
+  </section>
+
+  <!-- 💌 LETTER -->
+  <section class="page hidden" id="letter">
+
+    <div class="letter-card">
+
+      <h2>To my baby 💚</h2>
+
+      <p>
+        Happy 24th birthday my love.  
+        This is our third birthday together and somehow every year with you feels more unreal than the last.  
+        We’ve been through so much together, more than most people would understand, but somehow we always found our way back to each other.
+      </p>
+
+      <p>
+        After almost two years of everything we overcame, the distance, the timing, the struggles… we are finally here.  
+        Official. Real. Ours. And I wouldn’t change a single moment because it all led me back to you.
+      </p>
+
+      <p>
+        You are my calm in chaos, my safe place, my favourite person in every room.  
+        I love you in ways I can’t fully explain, but I feel it in everything I do. HAPPY BIRTHDAY MY BABY. I LOVE YOU!!
+      </p>
+
+      <br><br>
+
+      <div class="signature">from your baby</div>
+
+    </div>
+
+  </section>
+
+</div>
+
+<!-- 💚 JS -->
+<script>
+function login() {
+  const user = document.getElementById("username").value;
+  const pass = document.getElementById("password").value;
+
+  if (user === "JoashManicum" && pass === "07/10/02") {
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("app").style.display = "block";
+
+    // 🎵 MUSIC FIX (IMPORTANT)
+    const music = document.getElementById("music");
+
+    music.play().catch(() => {
+      console.log("Autoplay blocked, waiting for interaction");
+    });
+
+    startEmojis();
+
+  } else {
+    alert("Wrong login 💔");
+  }
+}
+
+function nextPage(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+/* ✨ FALLING EMOJIS */
+function startEmojis() {
+  const emojis = ["💚","💛","❤️","✨"];
+
+  setInterval(() => {
+    const e = document.createElement("div");
+    e.classList.add("emoji");
+    e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.animationDuration = (2 + Math.random() * 3) + "s";
+
+    document.body.appendChild(e);
+
+    setTimeout(() => e.remove(), 5000);
+  }, 200);
+}
+</script>
+
+</body>
+</html>

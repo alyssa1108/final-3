@@ -1,0 +1,159 @@
+/* 🌿 BASE */
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background-color: #0b1f14;
+  color: #d4af37;
+  overflow-x: hidden;
+}
+
+/* 🌿 LOGIN BOX */
+.login-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  background: rgba(0,0,0,0.65);
+  padding: 40px;
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.2);
+}
+
+.login-box h2 {
+  margin-bottom: 20px;
+}
+
+/* INPUTS */
+input {
+  display: block;
+  margin: 10px auto;
+  padding: 10px;
+  width: 220px;
+  border: none;
+  border-radius: 5px;
+}
+
+/* BUTTON */
+button {
+  background: #d4af37;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* 🌿 PAGE STRUCTURE */
+.page {
+  padding: 50px;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+/* 📸 GALLERY */
+.gallery {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.gallery img {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border: 3px solid #d4af37;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+/* 💌 LETTER CARD (FIXED PERFECT SIZE) */
+.letter-card {
+  background: #0f2a1c;
+  padding: 30px;
+  border: 2px solid #d4af37;
+
+  width: 80%;
+  max-width: 800px;
+  margin: 30px auto;
+
+  color: #d4af37;
+
+  max-height: 85vh;
+  overflow-y: auto;
+
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+
+  text-align: left;
+}
+
+/* LETTER TEXT */
+.letter-card h2 {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.letter-card p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* SIGNATURE */
+.signature {
+  font-family: cursive;
+  font-size: 22px;
+  margin-top: 25px;
+  text-align: right;
+}
+
+/* 🎵 MUSIC LABEL */
+.music-note {
+  position: fixed;
+  top: 10px;
+  right: 15px;
+  color: #d4af37;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ✨ FALLING EMOJIS */
+.emoji {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: fall linear infinite;
+  pointer-events: none;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* 📱 MOBILE RESPONSIVE */
+@media (max-width: 768px) {
+
+  .login-box {
+    width: 80%;
+  }
+
+  .gallery img {
+    width: 180px;
+    height: 180px;
+  }
+
+  .letter-card {
+    width: 90%;
+    padding: 20px;
+    max-height: 80vh;
+  }
+}
